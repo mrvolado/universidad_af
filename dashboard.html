@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Universidad Tech</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar dashboard-navbar">
+    <div class="logo">Panel de Usuario</div>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-university"></i> Inicio Público</a></li> 
+            <li><a href="#"><i class="fas fa-book"></i> Mis Cursos</a></li>
+            <li><a href="#"><i class="fas fa-chart-line"></i> Progreso</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Ajustes</a></li>
+        </ul>
+    </nav>
+    <button id="logout-btn" class="btn btn-login">
+        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+    </button>
+</header>
+
+    <main class="dashboard-main container">
+        <h1 id="welcome-message">Bienvenido al Dashboard, Usuario.</h1>
+        <p>Este es tu espacio privado donde podrás gestionar tu información académica.</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Cursos Activos</h3>
+                <p class="stat-number">4</p>
+            </div>
+            <div class="stat-card">
+                <h3>Calificación Promedio</h3>
+                <p class="stat-number">8.5</p>
+            </div>
+            <div class="stat-card">
+                <h3>Mensajes Nuevos</h3>
+                <p class="stat-number">2</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Llama a la función de verificación al cargar el dashboard
+        checkAuthAndDisplayUsername(); 
+    </script>
+</body>
+</html>

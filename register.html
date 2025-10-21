@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Estudiante | Universidad Tech</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="login-box register-box-large"> <h2 class="login-title">Crear Cuenta de Estudiante</h2>
+            <p class="login-subtitle">Completa tu información personal y académica.</p>
+            
+            <form id="registerForm">
+                
+                <div class="form-grid">
+
+                    <div class="grid-column">
+                        <h3>Datos Personales</h3>
+
+                        <div class="input-group">
+                            <i class="fas fa-id-card icon"></i>
+                            <input type="text" id="regName" placeholder="Nombre Completo" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-hashtag icon"></i>
+                            <input type="text" id="regMatricula" placeholder="Matrícula/ID Estudiante" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-calendar-alt icon"></i>
+                            <input type="date" id="regBirthdate" placeholder="Fecha de Nacimiento" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-phone icon"></i>
+                            <input type="tel" id="regPhone" placeholder="Teléfono de Contacto" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-column">
+                        <h3>Datos Académicos y Acceso</h3>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-book-open icon"></i>
+                            <select id="regProgram" required>
+                                <option value="" disabled selected>Selecciona tu Carrera/Programa</option>
+                                <option value="Ingenieria">Ingeniería de Sistemas</option>
+                                <option value="Medicina">Medicina</option>
+                                <option value="Derecho">Derecho</option>
+                                <option value="Artes">Artes y Diseño</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-envelope icon"></i>
+                            <input type="email" id="regEmail" placeholder="Correo Institucional" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-key icon"></i>
+                            <input type="password" id="regPassword" placeholder="Crear Contraseña" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-check-circle icon"></i>
+                            <input type="password" id="regConfirmPassword" placeholder="Confirmar Contraseña" required>
+                        </div>
+                    </div>
+
+                </div> <p id="register-message" class="error-message"></p>
+
+                <button type="submit" class="btn btn-primary login-button full-width">
+                    <i class="fas fa-user-plus"></i> Registrarme
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="login.html">¿Ya tienes cuenta? Inicia Sesión</a>
+                <a href="index.html">Volver al Inicio</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
