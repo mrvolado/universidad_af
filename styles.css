@@ -1,10 +1,10 @@
 /* --- Guía de Estilo (Variables CSS) --- */
 :root {
-    --primary-color: #004AAD; /* Azul institucional */
-    --secondary-color: #FFC300; /* Amarillo/Dorado para acentos */
+    --primary-color: #002a61; /* Azul institucional */
+    --secondary-color: #ff8800; /* Amarillo/Dorado para acentos */
     --text-color: #333;
     --bg-color: #f4f7f6;
-    --footer-bg: #2c3e50;
+    --footer-bg: #004a94;
     --font-family: 'Poppins', sans-serif; 
     --padding-base: 30px;
 }
@@ -383,4 +383,112 @@ body {
 
 @media (min-width: 768px) {
     .carousel-slide { flex: 0 0 calc(33.33% - 14px); }
+}
+
+/* -------------------------------------- */
+/* 7. ESTILOS CRUD PERFIL Y TABS        */
+/* -------------------------------------- */
+
+/* Estilos de Pestañas */
+.tabs {
+    margin-top: 30px;
+    border-bottom: 2px solid #ddd;
+    display: flex;
+    gap: 10px;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    font-weight: 600;
+}
+
+.tab-content {
+    margin-top: 30px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Tarjeta de Perfil (READ) */
+.profile-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0;
+}
+
+.profile-data p {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.profile-data strong {
+    display: inline-block;
+    width: 150px; /* Ancho fijo para las etiquetas */
+    color: var(--primary-color);
+}
+
+.profile-data i {
+    margin-right: 8px;
+}
+
+/* Formulario de Edición (UPDATE) */
+.edit-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.edit-actions {
+    grid-column: 1 / 3; /* Ocupa ambas columnas */
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.edit-actions .btn {
+    flex-basis: 200px;
+}
+.edit-actions .error-message {
+    flex-grow: 1;
+    text-align: left;
+    margin: 0;
+}
+
+/* Responsividad para el formulario de edición */
+@media (max-width: 768px) {
+    .profile-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .profile-card .btn {
+        margin-top: 20px;
+    }
+    .edit-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .edit-actions {
+        grid-column: 1 / 2;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .edit-actions .btn {
+        width: 100%;
+    }
 }

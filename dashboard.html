@@ -7,9 +7,7 @@
     <link rel="stylesheet" href="styles.css"> 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
-<body>
-
-<header class="navbar dashboard-navbar">
+<body class="dashboard-page"> <header class="navbar dashboard-navbar">
     <div class="logo">Panel de Usuario</div>
     <nav>
         <ul class="nav-links">
@@ -26,28 +24,86 @@
 
     <main class="dashboard-main container">
         <h1 id="welcome-message">Bienvenido al Dashboard, Usuario.</h1>
-        <p>Este es tu espacio privado donde podrás gestionar tu información académica.</p>
+        <p class="subtitle">Gestiona tu perfil y tu progreso académico.</p>
 
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>Cursos Activos</h3>
-                <p class="stat-number">4</p>
-            </div>
-            <div class="stat-card">
-                <h3>Calificación Promedio</h3>
-                <p class="stat-number">8.5</p>
-            </div>
-            <div class="stat-card">
-                <h3>Mensajes Nuevos</h3>
-                <p class="stat-number">2</p>
+        <div class="tabs">
+            <button class="tab-button active" id="tab-profile">
+                <i class="fas fa-user-circle"></i> Mi Perfil
+            </button>
+            <button class="tab-button" id="tab-courses">
+                <i class="fas fa-book"></i> Mis Cursos
+            </button>
+        </div>
+
+        <div id="profile-view" class="tab-content active">
+            <h2>Información de Estudiante</h2>
+            <div class="profile-card">
+                <div class="profile-data">
+                    <p><strong><i class="fas fa-id-card"></i> Nombre:</strong> <span id="view-name"></span></p>
+                    <p><strong><i class="fas fa-hashtag"></i> Matrícula/ID:</strong> <span id="view-matricula"></span></p>
+                    <p><strong><i class="fas fa-envelope"></i> Correo:</strong> <span id="view-email"></span></p>
+                    <p><strong><i class="fas fa-book-open"></i> Programa:</strong> <span id="view-program"></span></p>
+                    <p><strong><i class="fas fa-calendar-alt"></i> Nacimiento:</strong> <span id="view-birthdate"></span></p>
+                    <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> <span id="view-phone"></span></p>
+                </div>
+                <button id="edit-profile-btn" class="btn btn-primary"><i class="fas fa-edit"></i> Editar Perfil</button>
             </div>
         </div>
+
+        <div id="edit-view" class="tab-content" style="display: none;">
+            <h2>Editar Perfil</h2>
+            <form id="editProfileForm" class="edit-form-grid">
+                
+                <div class="input-group">
+                    <i class="fas fa-id-card icon"></i>
+                    <input type="text" id="edit-name" placeholder="Nombre Completo" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-envelope icon"></i>
+                    <input type="email" id="edit-email" placeholder="Correo Institucional" disabled>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-phone icon"></i>
+                    <input type="tel" id="edit-phone" placeholder="Teléfono" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-hashtag icon"></i>
+                    <input type="text" id="edit-matricula" placeholder="Matrícula" disabled>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-book-open icon"></i>
+                    <select id="edit-program" required>
+                        <option value="Ingenieria">Ingeniería de Sistemas</option>
+                        <option value="Medicina">Medicina</option>
+                        <option value="Derecho">Derecho</option>
+                        <option value="Artes">Artes y Diseño</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-calendar-alt icon"></i>
+                    <input type="date" id="edit-birthdate" required>
+                </div>
+
+                <div class="edit-actions">
+                    <p id="edit-message" class="error-message"></p>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar Cambios</button>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-secondary"><i class="fas fa-times"></i> Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="courses-view" class="tab-content" style="display: none;">
+            <h2>Mis Cursos</h2>
+            <p>Aquí se listarán los cursos a los que estás inscrito. (Pendiente de desarrollo)</p>
+        </div>
+        
     </main>
 
     <script src="script.js"></script>
-    <script>
-        // Llama a la función de verificación al cargar el dashboard
-        checkAuthAndDisplayUsername(); 
-    </script>
-</body>
+    </body>
 </html>
